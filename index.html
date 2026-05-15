@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Chatu Tools 🛠️</title>
+<style>
+  :root {
+    --bg: #000;
+    --neon: #00d4ff;
+    --neon-glow: rgba(0, 212, 255, 0.6);
+    --glass: rgba(0, 212, 255, 0.08);
+    --glass-border: rgba(0, 212, 255, 0.3);
+    --text: #ffffff;
+    --text-dim: rgba(255, 255, 255, 0.7);
+  }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  #bg {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background: radial-gradient(circle at 50% 30%, rgba(0, 212, 255, 0.15) 0%, transparent 60%), #000;
+  }
+
+  #particles {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+  }
+
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    padding-bottom: calc(60px + env(safe-area-inset-bottom));
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    font-weight: 800;
+    color: var(--neon);
+    text-shadow: 0 0 30px var(--neon-glow), 0 0 60px var(--neon-glow);
+    margin-bottom: 15px;
+  }
+
+  .subtitle {
+    font-size: 1.2rem;
+    color: var(--text-dim);
+    margin-bottom: 10px;
+  }
+
+  .tools-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .tool-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 25px;
+    backdrop-filter: blur(25px) saturate(180%);
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tool-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), transparent);
+    opacity: 0;
+    transition: 0.4s;
+  }
+
+  .tool-card:hover::before {
+    opacity: 1;
+  }
+
+  .tool-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--neon);
+    box-shadow: 0 0 40px var(--neon-glow);
+  }
+
+  .tool-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--neon);
+  }
+
+  .tool-desc {
+    font-size: 1rem;
+    color: var(--text-dim);
+    margin-bottom: 15px;
+  }
+
+  .tool-note {
+    font-size: 0.9rem;
+    color: #ffb700;
+    margin-bottom: 15px;
+    font-style: italic;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 14px 32px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    backdrop-filter: blur(20px);
+    color: var(--neon);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+    width: 100%;
+    text-align: center;
+  }
+
+  .btn:hover {
+    background: rgba(0, 212, 255, 0.2);
+    box-shadow: 0 0 30px var(--neon-glow);
+    transform: scale(1.02);
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 50px;
+    font-size: 1.1rem;
+    color: var(--neon);
+    text-shadow: 0 0 15px var(--neon-glow);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--glass-border);
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+
+<div id="bg"></div>
+<canvas id="particles"></canvas>
+
+<div class="container">
+  <header>
+    <h1>Chatu Tools 🛠️</h1>
+    <p class="subtitle">All In One Tool Hub 🔋</p>
+  </header>
+
+  <div class="tools-grid">
+
+    <div class="tool-card">
+      <div class="tool-title">Chatu Hosting 🔗</div>
+      <div class="tool-desc">Free web hosting service</div>
+      <a href="https://chatu-hosting.gt.tc" target="_blank" class="btn">Open Hosting</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-title">Temporary E-mail 🔐</div>
+      <div class="tool-desc">Temporary E-mail Addresses for OTP verify</div>
+      <div class="tool-note">Note: සමහරක් Mail Api Down නිසා Guerrilla Mail පමනක් භාවිතා කරන්න... 💤</div>
+      <a href="https://chatu-temp-mail-v1.vercel.app" target="_blank" class="btn">Open Temp Mail</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-title">Chatu Catalog 6-Cutter 💠</div>
+      <div class="tool-desc">Create product catalogs easily</div>
+      <a href="https://chatu-catalog-maker-v1.vercel.app/" target="_blank" class="btn">Open Catalog Maker</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-title">Fake Chat Generator 😁</div>
+      <div class="tool-desc">Generate fake chat conversations</div>
+      <a href="https://chatu-fake-chat-v1.vercel.app/" target="_blank" class="btn">Open Fake Chat</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-title">Chatu Research Ai 💕</div>
+      <div class="tool-desc">AI powered research assistant</div>
+      <a href="https://chatu-research-engine.vercel.app/" target="_blank" class="btn">Open Research AI</a>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>𝙲𝚈𝙱𝙴𝚁 𝙲𝙷𝙰𝚃𝚄𝚆𝙰 ツ</p>
+  </footer>
+</div>
+
+<script>
+  // Particles
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  let particles = [];
+  for(let i = 0; i < 80; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.6,
+      vy: (Math.random() - 0.5) * 0.6,
+      size: Math.random() * 2 + 1
+    });
+  }
+
+  function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      if(p.x < 0 || p.x > canvas.width) p.vx *= -1;
+      if(p.y < 0 || p.y > canvas.height) p.vy *= -1;
+      
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(0, 212, 255, 0.5)';
+      ctx.shadowBlur = 15;
+      ctx.shadowColor = '#00d4ff';
+      ctx.fill();
+    });
+    requestAnimationFrame(animateParticles);
+  }
+  animateParticles();
+</script>
+
+</body>
+</html>
